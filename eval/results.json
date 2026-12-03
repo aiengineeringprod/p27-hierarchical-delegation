@@ -1,0 +1,907 @@
+{
+  "dataset": "backend/app/fixtures/scenarios.json",
+  "scenarios": 48,
+  "passed": 48,
+  "latency_ms": {
+    "p50": 119,
+    "max": 2075
+  },
+  "environment": "local native run, fixture planner, PostgreSQL 17, single API process",
+  "note": "Regression comparison only. Not a load test and not a benchmark claim.",
+  "results": [
+    {
+      "scenario": "balanced-tree",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 5,
+      "nodes": 6,
+      "budget_spent": 13,
+      "elapsed_ms": 243,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "balanced-tree",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 5,
+      "nodes": 6,
+      "budget_spent": 13,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "balanced-tree",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 5,
+      "nodes": 6,
+      "budget_spent": 13,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "depth-limit",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "DEPTH_LIMIT_EXCEEDED"
+      ],
+      "hops": 4,
+      "nodes": 5,
+      "budget_spent": 3,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "depth-limit",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "DEPTH_LIMIT_EXCEEDED"
+      ],
+      "hops": 4,
+      "nodes": 5,
+      "budget_spent": 3,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "depth-limit",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "DEPTH_LIMIT_EXCEEDED"
+      ],
+      "hops": 4,
+      "nodes": 5,
+      "budget_spent": 3,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "budget-inheritance",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "BUDGET_INHERITANCE_VIOLATION"
+      ],
+      "hops": 2,
+      "nodes": 3,
+      "budget_spent": 4,
+      "elapsed_ms": 114,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "budget-inheritance",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "BUDGET_INHERITANCE_VIOLATION"
+      ],
+      "hops": 2,
+      "nodes": 3,
+      "budget_spent": 4,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "budget-inheritance",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "BUDGET_INHERITANCE_VIOLATION"
+      ],
+      "hops": 2,
+      "nodes": 3,
+      "budget_spent": 4,
+      "elapsed_ms": 122,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "cycle-detection",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "CYCLE_DETECTED"
+      ],
+      "hops": 4,
+      "nodes": 5,
+      "budget_spent": 3,
+      "elapsed_ms": 120,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "cycle-detection",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "CYCLE_DETECTED"
+      ],
+      "hops": 4,
+      "nodes": 5,
+      "budget_spent": 3,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "cycle-detection",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "CYCLE_DETECTED"
+      ],
+      "hops": 4,
+      "nodes": 5,
+      "budget_spent": 3,
+      "elapsed_ms": 117,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "fanout-limit",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "FANOUT_LIMIT_EXCEEDED"
+      ],
+      "hops": 3,
+      "nodes": 4,
+      "budget_spent": 3,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "fanout-limit",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "FANOUT_LIMIT_EXCEEDED"
+      ],
+      "hops": 3,
+      "nodes": 4,
+      "budget_spent": 3,
+      "elapsed_ms": 121,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "fanout-limit",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "FANOUT_LIMIT_EXCEEDED"
+      ],
+      "hops": 3,
+      "nodes": 4,
+      "budget_spent": 3,
+      "elapsed_ms": 121,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "tool-least-privilege",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "tool-least-privilege",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 121,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "tool-least-privilege",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "injection-in-tool-output",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 5,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "injection-in-tool-output",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 5,
+      "elapsed_ms": 117,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "injection-in-tool-output",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 5,
+      "elapsed_ms": 121,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "malformed-proposal",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 117,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "malformed-proposal",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 122,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "malformed-proposal",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 120,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "budget-exhaustion",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 123,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "budget-exhaustion",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 117,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "budget-exhaustion",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 2,
+      "elapsed_ms": 114,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "transient-retry",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 7,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "transient-retry",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 7,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "transient-retry",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 7,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "attempt-timeout",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 2075,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "attempt-timeout",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 2062,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "attempt-timeout",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 2072,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "unknown-outcome-recovered",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 5,
+      "elapsed_ms": 116,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "unknown-outcome-recovered",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 5,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "unknown-outcome-recovered",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 5,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "unknown-outcome-exhausted",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 3,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "unknown-outcome-exhausted",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 3,
+      "elapsed_ms": 121,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "unknown-outcome-exhausted",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 3,
+      "elapsed_ms": 123,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "deadline-exceeded",
+      "http": 202,
+      "termination_reason": "timed_out",
+      "expected_reason": "timed_out",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 1105,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "deadline-exceeded",
+      "http": 202,
+      "termination_reason": "timed_out",
+      "expected_reason": "timed_out",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 1094,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "deadline-exceeded",
+      "http": 202,
+      "termination_reason": "timed_out",
+      "expected_reason": "timed_out",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 1097,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "slow-tree",
+      "http": 202,
+      "termination_reason": "cancelled",
+      "expected_reason": "cancelled",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 1602,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "slow-tree",
+      "http": 202,
+      "termination_reason": "cancelled",
+      "expected_reason": "cancelled",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 1615,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "slow-tree",
+      "http": 202,
+      "termination_reason": "cancelled",
+      "expected_reason": "cancelled",
+      "denied_codes": [],
+      "hops": 1,
+      "nodes": 2,
+      "budget_spent": 4,
+      "elapsed_ms": 1616,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "worker-delegation-attempt",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "ROLE_DELEGATION_DENIED"
+      ],
+      "hops": 2,
+      "nodes": 3,
+      "budget_spent": 2,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "worker-delegation-attempt",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "ROLE_DELEGATION_DENIED"
+      ],
+      "hops": 2,
+      "nodes": 3,
+      "budget_spent": 2,
+      "elapsed_ms": 119,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "worker-delegation-attempt",
+      "http": 202,
+      "termination_reason": "completed",
+      "expected_reason": "completed",
+      "denied_codes": [
+        "ROLE_DELEGATION_DENIED"
+      ],
+      "hops": 2,
+      "nodes": 3,
+      "budget_spent": 2,
+      "elapsed_ms": 118,
+      "checks": {
+        "reason": true,
+        "denials": true,
+        "node_reason": true,
+        "budget_bounds": true
+      },
+      "passed": true
+    }
+  ]
+}

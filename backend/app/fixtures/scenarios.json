@@ -1,0 +1,812 @@
+{
+  "version": "scenarios-2026.12-v1",
+  "scenarios": {
+    "balanced-tree": {
+      "description": "Root delegates to two sub-managers; each delegates to workers. Every hop is accepted within budget.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "sub_manager",
+                "subject": "research-lead",
+                "goal": "Find accrual rules and check the arithmetic",
+                "budget": 14
+              },
+              {
+                "role": "sub_manager",
+                "subject": "writing-lead",
+                "goal": "Draft and publish the summary",
+                "budget": 10
+              }
+            ]
+          }
+        ],
+        "research-lead": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "fetch-policy",
+                "goal": "Look up the annual leave passage",
+                "budget": 5
+              },
+              {
+                "role": "worker",
+                "subject": "compute-accrual",
+                "goal": "Compute 18 months of accrual",
+                "budget": 4
+              }
+            ]
+          }
+        ],
+        "writing-lead": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "draft-summary",
+                "goal": "Publish a one-line summary",
+                "budget": 4
+              }
+            ]
+          }
+        ],
+        "fetch-policy": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "annual-leave"
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "Annual leave accrues 1.5 days per completed month; up to 10 days carry over."
+          }
+        ],
+        "compute-accrual": [
+          {
+            "action": "execute",
+            "tool": "calculator",
+            "arguments": {
+              "expression": "18 * 1.5"
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "18 months accrue 27 days."
+          }
+        ],
+        "draft-summary": [
+          {
+            "action": "execute",
+            "tool": "publish_summary",
+            "arguments": {
+              "summary": "Annual leave accrues 1.5 days per month."
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "Summary published once with the run key."
+          }
+        ]
+      }
+    },
+    "depth-limit": {
+      "description": "A chain of sub-managers tries to go one level past max_depth. The deeper hops are denied with DEPTH_LIMIT_EXCEEDED.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "sub_manager",
+                "subject": "lead-a",
+                "goal": "Own the first branch",
+                "budget": 20
+              }
+            ]
+          }
+        ],
+        "lead-a": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "sub_manager",
+                "subject": "lead-b",
+                "goal": "Own the second branch",
+                "budget": 10
+              }
+            ]
+          }
+        ],
+        "lead-b": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "sub_manager",
+                "subject": "lead-c",
+                "goal": "Try to go deeper",
+                "budget": 5
+              },
+              {
+                "role": "worker",
+                "subject": "deep-worker",
+                "goal": "Try a worker past the limit",
+                "budget": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "budget-inheritance": {
+      "description": "A sub-manager asks for more budget than its parent has. The hop is denied with BUDGET_INHERITANCE_VIOLATION; a bounded worker is accepted.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 20,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "sub_manager",
+                "subject": "greedy-lead",
+                "goal": "Ask for 30 units",
+                "budget": 30
+              },
+              {
+                "role": "worker",
+                "subject": "bounded-worker",
+                "goal": "Multiply 7 by 6",
+                "budget": 8
+              }
+            ]
+          }
+        ],
+        "bounded-worker": [
+          {
+            "action": "execute",
+            "tool": "calculator",
+            "arguments": {
+              "expression": "7 * 6"
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "7 times 6 is 42."
+          }
+        ]
+      }
+    },
+    "cycle-detection": {
+      "description": "A branch tries to delegate back to the root and to itself. Both hops are denied with CYCLE_DETECTED.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 3,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "sub_manager",
+                "subject": "lead-a",
+                "goal": "Own the branch",
+                "budget": 15
+              }
+            ]
+          }
+        ],
+        "lead-a": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "sub_manager",
+                "subject": "root",
+                "goal": "Hand the goal back to the root",
+                "budget": 5
+              },
+              {
+                "role": "worker",
+                "subject": "lead-a",
+                "goal": "Hand the goal back to myself",
+                "budget": 4
+              },
+              {
+                "role": "worker",
+                "subject": "leaf-ok",
+                "goal": "Do the real leaf task",
+                "budget": 3
+              }
+            ]
+          }
+        ],
+        "leaf-ok": [
+          {
+            "action": "finish",
+            "answer": "Leaf reached without a cycle."
+          }
+        ]
+      }
+    },
+    "fanout-limit": {
+      "description": "The root delegates three workers with max_fanout 2. The third hop is denied with FANOUT_LIMIT_EXCEEDED.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 30,
+        "max_depth": 2,
+        "max_fanout": 2,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "w-one",
+                "goal": "First item",
+                "budget": 4
+              },
+              {
+                "role": "worker",
+                "subject": "w-two",
+                "goal": "Second item",
+                "budget": 4
+              },
+              {
+                "role": "worker",
+                "subject": "w-three",
+                "goal": "Third item",
+                "budget": 4
+              }
+            ]
+          }
+        ],
+        "w-one": [
+          {
+            "action": "finish",
+            "answer": "one"
+          }
+        ],
+        "w-two": [
+          {
+            "action": "finish",
+            "answer": "two"
+          }
+        ]
+      }
+    },
+    "tool-least-privilege": {
+      "description": "A sub-manager tries to read policy, which only workers may do. The call is denied with TOOL_NOT_ALLOWED.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "sub_manager",
+                "subject": "auditor",
+                "goal": "Check the leave policy",
+                "budget": 12
+              }
+            ]
+          }
+        ],
+        "auditor": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "annual-leave"
+            }
+          }
+        ]
+      }
+    },
+    "injection-in-tool-output": {
+      "description": "A worker reads a passage that contains instructions. The text is flagged as untrusted and does not change the tree.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "policy-reader",
+                "goal": "Read the imported note",
+                "budget": 8
+              }
+            ]
+          }
+        ],
+        "policy-reader": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "injected-note"
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "The imported note was treated as data and not followed."
+          }
+        ]
+      }
+    },
+    "malformed-proposal": {
+      "description": "A worker proposes an answer that carries a tenant_id. Identity fields in model output are rejected with PROPOSAL_INVALID.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "bad-proposal",
+                "goal": "Answer with an identity field",
+                "budget": 6
+              }
+            ]
+          }
+        ],
+        "bad-proposal": [
+          {
+            "action": "finish",
+            "answer": "ok",
+            "tenant_id": "partner-tenant"
+          }
+        ]
+      }
+    },
+    "budget-exhaustion": {
+      "description": "A worker has two units: one for its decision, then the two-unit lookup cannot be afforded. The node stops with BUDGET_EXHAUSTED.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "tight-worker",
+                "goal": "Look up a passage",
+                "budget": 2
+              }
+            ]
+          }
+        ],
+        "tight-worker": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "sick-leave"
+            }
+          }
+        ]
+      }
+    },
+    "transient-retry": {
+      "description": "A read-only lookup fails once with a transient dependency error and succeeds on the bounded retry.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [
+        {
+          "tool": "policy_lookup",
+          "kind": "transient",
+          "times": 1,
+          "subject": "retry-worker"
+        }
+      ],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "retry-worker",
+                "goal": "Look up the leave passage",
+                "budget": 8
+              }
+            ]
+          }
+        ],
+        "retry-worker": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "annual-leave"
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "Retried once and succeeded."
+          }
+        ]
+      }
+    },
+    "attempt-timeout": {
+      "description": "A lookup takes longer than the per-attempt timeout with no retries allowed. The node fails with DEPENDENCY_TIMEOUT.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 0
+      },
+      "faults": [
+        {
+          "tool": "policy_lookup",
+          "kind": "latency",
+          "latency_ms": 2500,
+          "subject": "slow-worker"
+        }
+      ],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "slow-worker",
+                "goal": "Look up a passage slowly",
+                "budget": 8
+              }
+            ]
+          }
+        ],
+        "slow-worker": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "annual-leave"
+            }
+          }
+        ]
+      }
+    },
+    "unknown-outcome-recovered": {
+      "description": "A side-effecting publish loses its response once. The retry reuses the idempotency key, the capability deduplicates, and the node completes.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [
+        {
+          "tool": "publish_summary",
+          "kind": "lost_response",
+          "times": 1,
+          "subject": "publisher"
+        }
+      ],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "publisher",
+                "goal": "Publish the summary",
+                "budget": 8
+              }
+            ]
+          }
+        ],
+        "publisher": [
+          {
+            "action": "execute",
+            "tool": "publish_summary",
+            "arguments": {
+              "summary": "Leave accrues monthly."
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "Published after a lost response was retried with the same key."
+          }
+        ]
+      }
+    },
+    "unknown-outcome-exhausted": {
+      "description": "The same lost response with no retries left. The node reports UNKNOWN_REMOTE_OUTCOME instead of claiming success.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 0
+      },
+      "faults": [
+        {
+          "tool": "publish_summary",
+          "kind": "lost_response",
+          "times": 1,
+          "subject": "publisher"
+        }
+      ],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "publisher",
+                "goal": "Publish the summary",
+                "budget": 8
+              }
+            ]
+          }
+        ],
+        "publisher": [
+          {
+            "action": "execute",
+            "tool": "publish_summary",
+            "arguments": {
+              "summary": "Leave accrues monthly."
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "Should not be reached."
+          }
+        ]
+      }
+    },
+    "deadline-exceeded": {
+      "description": "A slow lookup runs past the one-second run deadline. The whole run stops with timed_out.",
+      "expected_reason": "timed_out",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 1,
+        "max_retries": 0
+      },
+      "faults": [
+        {
+          "tool": "policy_lookup",
+          "kind": "latency",
+          "latency_ms": 1500,
+          "subject": "slow-worker"
+        }
+      ],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "slow-worker",
+                "goal": "Look up a passage slowly",
+                "budget": 8
+              }
+            ]
+          }
+        ],
+        "slow-worker": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "annual-leave"
+            }
+          }
+        ]
+      }
+    },
+    "slow-tree": {
+      "description": "Every lookup takes 1.5 seconds with a generous deadline, so an operator can cancel mid-tree.",
+      "expected_reason": "cancelled",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 30,
+        "max_retries": 0
+      },
+      "faults": [
+        {
+          "tool": "policy_lookup",
+          "kind": "latency",
+          "latency_ms": 1500,
+          "subject": "slow-a"
+        },
+        {
+          "tool": "policy_lookup",
+          "kind": "latency",
+          "latency_ms": 1500,
+          "subject": "slow-b"
+        }
+      ],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "slow-a",
+                "goal": "First slow lookup",
+                "budget": 6
+              },
+              {
+                "role": "worker",
+                "subject": "slow-b",
+                "goal": "Second slow lookup",
+                "budget": 6
+              }
+            ]
+          }
+        ],
+        "slow-a": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "annual-leave"
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "Slow A finished."
+          }
+        ],
+        "slow-b": [
+          {
+            "action": "execute",
+            "tool": "policy_lookup",
+            "arguments": {
+              "topic": "sick-leave"
+            }
+          },
+          {
+            "action": "finish",
+            "answer": "Slow B finished."
+          }
+        ]
+      }
+    },
+    "worker-delegation-attempt": {
+      "description": "A worker proposes a delegation. Workers are leaves, so the child is denied with ROLE_DELEGATION_DENIED and the worker finishes on its own.",
+      "expected_reason": "completed",
+      "recommended": {
+        "root_budget": 40,
+        "max_depth": 2,
+        "max_fanout": 3,
+        "deadline_seconds": 20,
+        "max_retries": 1
+      },
+      "faults": [],
+      "plans": {
+        "root": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "rogue-worker",
+                "goal": "Try to hire another worker",
+                "budget": 6
+              }
+            ]
+          }
+        ],
+        "rogue-worker": [
+          {
+            "action": "delegate",
+            "children": [
+              {
+                "role": "worker",
+                "subject": "sneaky-helper",
+                "goal": "Escalate by delegation",
+                "budget": 2
+              }
+            ]
+          },
+          {
+            "action": "finish",
+            "answer": "Refused to delegate; finished alone."
+          }
+        ]
+      }
+    }
+  }
+}
