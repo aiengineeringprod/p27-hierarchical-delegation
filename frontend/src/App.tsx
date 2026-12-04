@@ -8,6 +8,7 @@ import type { LucideIcon } from "lucide-react";
 import DelegationTree, { BudgetBar } from "./DelegationTree";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import {
   describeOutcome, formatMs, formatReason, formatStatus, invariantViolations, limitProblem, shortId,
   summarizeTree, validateGoal, validatePurpose,
@@ -19,7 +20,7 @@ import type {
   ToolInfo, Trace, TreeView,
 } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const WRITER_ROLES: Role[] = ["operator", "steward"];
 const DEFAULT_LIMITS = { rootBudget: 40, maxDepth: 2, maxFanout: 3, deadline: 20, retries: 1 };
 
@@ -442,6 +443,7 @@ export default function App() {
         </section>}
 
         {KNOWLEDGE_PAGES.includes(page) && page !== "API Explorer" && <Knowledge page={page} module={module} setModule={setModule} source={source} />}
+        {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
         <footer><span>P27 / Hierarchical Delegation</span><span>Learning project. Fixture planner by default. No production certification.</span></footer>
       </main>
