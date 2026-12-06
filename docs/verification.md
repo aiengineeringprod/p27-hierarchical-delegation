@@ -1,5 +1,32 @@
 # Verification: P27 hierarchical delegation
 
+## Current fixture container release (2026-12-06)
+
+The isolated Compose runner passed configuration, image builds, service readiness,
+HTTP/OpenAPI/Swagger smoke checks, **140 backend, 15 frontend and 1 browser test**,
+with no skipped tests and successful owned-stack cleanup. Ten working captures
+are refreshed in `docs/screenshots/` and linked from the README. The browser suite
+checks newly submitted balanced-tree, depth-limit and budget-inheritance runs,
+their denial reasons, live code/API pages, all eight questions in the selected
+quiz track, and phone-width overflow of at most one pixel. Knowledge Base navigation
+has a component regression test.
+
+Evidence: [`results.json`](../../../quality/ci-checks/p27-browser-release/results.json).
+Initial failed browser assertions and their redacted logs are retained alongside
+the final report; the API contract returns HTTP 202, and the quiz exceeds seven
+questions rather than containing exactly seven. Repeat from the project root:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p27 --browser
+```
+
+This is source-fingerprinted, fixture-only worktree evidence using temporary
+credentials and databases. Clean-checkout reproduction, hosted Actions, live Azure,
+load thresholds and independent acceptance remain unverified. Existing databases
+were preserved.
+
+## Historical native verification
+
 Environment for this run: macOS (Darwin 27.2), Python 3.14 venv (the Docker image targets 3.11), Node 26, PostgreSQL 17
 (native, port 55451), React 18.3.1, Vite 7, Vitest 5.1.2, Playwright 1.65 with the cached Chromium.
 
